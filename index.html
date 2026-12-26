@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Mesto</title>
-    <script type="module" crossorigin src="./assets/index-DvNl_NzG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C77WArtM.css">
+    <script type="module" crossorigin src="./assets/index-BmlcUREs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-3Re7ivv4.css">
   </head>
   <body class="page">
     <div class="page__content">
@@ -28,13 +28,8 @@
           <button class="profile__add-button" type="button" aria-label="Добавить место" disabled></button>
         </section>
         <section class="places page__section">
-          <div class="connection">
-            <span class="connection__status" role="status">Загрузка…</span>
-            <button type="button" class="connection__button">Подключить API</button>
-          </div>
           <p class="places__status" role="alert"></p>
           <ul class="places__list"></ul>
-          <button type="button" class="places__more" hidden>Показать ещё</button>
         </section>
       </main>
       <footer class="footer page__section">
@@ -57,7 +52,7 @@
                 minlength="2"
                 maxlength="40"
                 pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
-                data-error-message="Разрешены буквы, пробелы и дефис"
+                data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
               />
               <span class="popup__error" id="user-name-error" aria-live="polite"></span>
             </label>
@@ -100,7 +95,7 @@
                 minlength="2"
                 maxlength="30"
                 pattern="^[a-zA-Zа-яА-ЯёЁ\s\-]+$"
-                data-error-message="Разрешены буквы, пробелы и дефис"
+                data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
               />
               <span class="popup__error" id="place-name-error" aria-live="polite"></span>
             </label>
@@ -114,22 +109,6 @@
                 required
               />
               <span class="popup__error" id="place-link-error" aria-live="polite"></span>
-            </label>
-            <label class="popup__label">
-              <input
-                type="text"
-                name="place-priority"
-                id="place-priority"
-                class="popup__input"
-                placeholder="Приоритет показа (1–10)"
-                aria-label="Приоритет показа (1–10)"
-                aria-describedby="place-priority-error"
-                inputmode="numeric"
-                pattern="^([1-9]|10)$"
-                data-error-message="Введите целое число от 1 до 10"
-                required
-              />
-              <span class="popup__error" id="place-priority-error" aria-live="polite"></span>
             </label>
             <button
               type="submit"
@@ -154,7 +133,7 @@
       <div class="popup popup_type_remove-card">
         <div class="popup__content">
           <button type="button" class="popup__close" aria-label="Закрыть"></button>
-          <h3 class="popup__title">Удалить карточку?</h3>
+          <h3 class="popup__title">Вы уверены?</h3>
           <form class="popup__form" name="remove-card">
             <button type="submit" class="button popup__button">Да</button>
             <p class="popup__status" role="alert"></p>
@@ -193,34 +172,10 @@
       <div class="popup popup_type_info">
         <div class="popup__content popup__content_content_info">
           <button type="button" class="popup__close" aria-label="Закрыть"></button>
-          <h3 class="popup__title"></h3>
+          <h3 class="popup__title">Информация о карточке</h3>
           <dl class="popup__info"></dl>
-          <h4 class="popup__text"></h4>
+          <h4 class="popup__text">Лайкнули:</h4>
           <ul class="popup__list"></ul>
-        </div>
-      </div>
-
-      <div class="popup popup_type_connect">
-        <div class="popup__content">
-          <button type="button" class="popup__close" aria-label="Закрыть"></button>
-          <h3 class="popup__title">Подключить API Mesto</h3>
-          <form class="popup__form popup__form_data" name="connect-api" novalidate>
-            <label class="popup__label">
-              <input type="text" name="group" id="api-group" aria-label="Группа" aria-describedby="api-group-error"
-                class="popup__input" placeholder="Идентификатор группы" required pattern="\S+"
-                data-error-message="Введите идентификатор без пробелов" />
-              <span class="popup__error" id="api-group-error" aria-live="polite"></span>
-            </label>
-            <label class="popup__label">
-              <input type="password" name="token" id="api-token" aria-label="Токен Mesto" aria-describedby="api-token-error"
-                class="popup__input" placeholder="Личный токен Mesto" autocomplete="off" required pattern="\S+"
-                data-error-message="Введите токен без пробелов" />
-              <span class="popup__error" id="api-token-error" aria-live="polite"></span>
-            </label>
-            <button type="submit" class="button popup__button popup__button_disabled" disabled>Подключить</button>
-            <p class="popup__status" role="alert"></p>
-          </form>
-          <button type="button" class="popup__demo-button">Открыть демонстрацию</button>
         </div>
       </div>
     </div>
@@ -238,7 +193,6 @@
           <div class="card__likes">
             <button type="button" class="card__like-button" aria-label="Нравится" aria-pressed="false"></button>
             <p class="card__like-count"></p>
-
           </div>
         </div>
       </li>
